@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Ranya — One Question</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+background:#0d0e16;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:#f4f4f6;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+overflow:hidden;
+}
+
+.box{
+max-width:640px;
+width:100%;
+background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+border-radius:26px;
+padding:36px 26px;
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 40px 120px rgba(0,0,0,.7);
+z-index:2;
+}
+
+.step{display:none}
+.step.active{display:block; animation:fade .6s ease}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(12px)}
+to{opacity:1; transform:none}
+}
+
+.tag{font-size:12px; opacity:.6; margin-bottom:10px}
+.title{font-size:22px; color:#ff6fa5; margin-bottom:12px}
+.text{font-size:18px; line-height:1.9}
+
+button{
+margin-top:24px;
+padding:15px;
+border-radius:16px;
+border:none;
+background:#ff4d88;
+color:white;
+font-size:17px;
+font-weight:700;
+width:100%;
+}
+
+input{
+margin-top:18px;
+padding:14px;
+width:100%;
+border-radius:14px;
+border:none;
+font-size:16px;
+}
+
+canvas{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fw"></canvas>
+
+<div class="box">
+
+<div class="step active">
+<div class="tag">START</div>
+<div class="title">Ranya</div>
+<div class="text">
+Read this like a walk with me.<br>
+One memory at a time.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">MEMORY</div>
+<div class="title">Benne Dosa Day</div>
+<div class="text">
+We sat there for hours.<br>
+It felt like minutes.<br><br>
+That’s when I first felt<br>
+you are special to me.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">WHAT I NOTICE</div>
+<div class="title">You</div>
+<div class="text">
+You care about people.<br>
+Naturally.<br><br>
+When you say<br>
+“talk to me — help me understand”<br>
+I feel that.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">MOMENT</div>
+<div class="title">Marine Drive</div>
+<div class="text">
+Just sitting there with you.<br>
+Nothing big happening.<br><br>
+Still — perfect.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">IMAGE</div>
+<div class="title">Kurti Day</div>
+<div class="text">
+Traditional day.<br>
+You in that kurti.<br><br>
+Honestly beautiful.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">TRUTH</div>
+<div class="title">Simple</div>
+<div class="text">
+I love you.<br>
+I admire you.<br><br>
+Calm.<br>
+Clear.<br>
+Real.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">QUESTION</div>
+<div class="title">Type your answer</div>
+<div class="text">
+Will you be my Valentine?
+</div>
+
+<input id="ans" placeholder="type yes">
+<button onclick="checkYes()">Submit</button>
+</div>
+
+<button onclick="nextStep()" id="nextBtn">Next</button>
+
+</div>
+
+<script>
+let i=0;
+let steps=document.querySelectorAll(".step");
+let nextBtn=document.getElementById("nextBtn");
+
+function nextStep(){
+if(i<steps.length-1){
+steps[i].classList.remove("active");
+i++;
+steps[i].classList.add("active");
+if(i===steps.length-1){ nextBtn.style.display="none"; }
+}
+}
+
+function checkYes(){
+let v=document.getElementById("ans").value.toLowerCase().trim();
+if(v==="yes"){
+startFireworks();
+}
+}
+
+/* fireworks */
+let c=document.getElementById("fw");
+let ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+
+let parts=[];
+
+function startFireworks(){
+c.style.display="block";
+for(let k=0;k<6;k++){
+let x=Math.random()*c.width;
+let y=Math.random()*c.height/2;
+for(let i=0;i<60;i++){
+parts.push({
+x,y,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)*6,
+life:60
+});
+}
+}
+animate();
+}
+
+function animate(){
+ctx.fillStyle="rgba(0,0,0,.2)";
+ctx.fillRect(0,0,c.width,c.height);
+parts.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+ctx.fillRect(p.x,p.y,3,3);
+});
+parts=parts.filter(p=>p.life>0);
+if(parts.length>0) requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
